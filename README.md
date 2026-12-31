@@ -1,5 +1,7 @@
 # InternShield — Internship Offer Risk-Review Assistant
 
+[![CI](https://github.com/ameniarouri-ops/internshield/actions/workflows/ci.yml/badge.svg)](https://github.com/ameniarouri-ops/internshield/actions/workflows/ci.yml)
+
 InternShield is an educational web application that helps students inspect internship and job offers for warning signs before responding. It combines a Streamlit interface, a FastAPI service and rule-based analysis, with an optional domain-registration lookup through RDAP.
 
 > **Important:** InternShield is a screening aid, not a fraud detector or legal authority. A risk score is a rule-engine result—not a probability—and cannot prove that an offer or company is fraudulent or legitimate.
