@@ -1,11 +1,11 @@
 services:
   db:
     image: postgres:17-alpine
-    environment: {POSTGRES_PASSWORD: "\${POSTGRES_PASSWORD:?set it in .env}"}
+    environment: {POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set it in .env}"}
     healthcheck: {test: ["CMD","pg_isready","-U","postgres"], interval: 3s, retries: 10}
   api:
     build: .
-    environment: {DATABASE_URL: "postgresql+psycopg://postgres:\${POSTGRES_PASSWORD}@db/postgres"}
+    environment: {DATABASE_URL: "postgresql+psycopg://postgres:${POSTGRES_PASSWORD}@db/postgres"}
     depends_on: {db: {condition: service_healthy}}
     ports: ["127.0.0.1:8000:8000"]
   ui:
